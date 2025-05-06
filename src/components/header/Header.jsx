@@ -1,13 +1,28 @@
-import React, { use, useContext } from 'react';
+import React, { use, useContext, useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 import { valueContext } from '../mainLayout/MainLayout';
 // import ImgIcon from '../../assets/woman-desk-with-laptop-credit-card.jpg'
 
 const Header = () => {
     const {handleLogOut} = useContext(valueContext)
-        
+    // const { balance } = useContext(valueContext);
+    const [_currentBill,setCurrentBill] = useState(10000)
+    useEffect(() => {
+        if(open ||!open){
+            const _currentBills = localStorage.getItem("balance");
+            if(_currentBills){
+                setCurrentBill(Number(_currentBills));
+            }
+            else{
+                setCurrentBill(10000);
+                localStorage.setItem("balance",10000)
+            }
+        }
+        window.scrollTo(0, 0);
+      }, []);
     const navigate = useNavigate();
     const {user} = use(valueContext);
+    console.log(user)
     
     const isUserExist = !!user
     return (
@@ -49,6 +64,7 @@ const Header = () => {
                       <h1>{user.email}</h1>
 
                       <h1 className='text-2xl font-bold'>10000</h1>
+
                       <NavLink className={({isActive})=>isActive? ' text-blue-500' : ''} to='/profile' rel="noopener noreferrer" href="#" >Profile</NavLink>
                       <button onClick={handleLogOut} className={({isActive})=>isActive? ' text-white bg-blue-500' : ''} >Logout</button>
                     </ul>

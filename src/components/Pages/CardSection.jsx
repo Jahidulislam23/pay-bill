@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 const CardSection = () => {
+    useEffect(() => {
+            window.scrollTo(0, 0);
+          }, []);
     return (
         <div className="hero bg-base-200">
         <div className="hero-content flex-col lg:flex-row gap-20">

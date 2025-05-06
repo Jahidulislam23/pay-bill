@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { NavLink } from 'react-router';
 import laptop from '../../assets/woman-desk-with-laptop-credit-card.jpg'
 import Card from './Card';
@@ -7,6 +7,9 @@ import CardSection from './CardSection';
 import ExtraLastCard from './ExtraLastCard';
 
 const Home = () => {
+    useEffect(() => {
+            window.scrollTo(0, 0);
+          }, []);
     return (
         <div className='px-10 pt-5'>
             <div className='flex justify-between flex-col lg:flex-row py-5 px-10 border bg-gray-400 rounded-xl '>

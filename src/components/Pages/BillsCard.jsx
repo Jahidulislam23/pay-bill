@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 
 const BillsCard = ({card}) => {
     const navigate = useNavigate()
+    useEffect(() => {
+            window.scrollTo(0, 0);
+          }, []);
     return (
         <div>
 

@@ -1,5 +1,5 @@
 // import { signInWithEmailAndPassword } from 'firebase/auth';
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
 // import { auth } from '../../Firebase/Firebase.config';
 import { valueContext } from '../mainLayout/MainLayout';
@@ -7,6 +7,9 @@ import { valueContext } from '../mainLayout/MainLayout';
 // import { auth } from '../../Firebase/Firebase.config';
 
 const SignIn = () => {
+    useEffect(() => {
+            window.scrollTo(0, 0);
+          }, []);
 
     const {handleLogin,setUser,googleSignIn} = useContext(valueContext) || {};
     

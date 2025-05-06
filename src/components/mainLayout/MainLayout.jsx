@@ -9,12 +9,16 @@ export const valueContext = createContext();
 const MainLayout = () => {
     const provider = new GoogleAuthProvider
     const [user,setUser]= useState(null)
+
+    const [balance, setBalance] = useState(10000);
+
     // console.log(setUser)
+    //   updateProfile({name,photoURL})
     const googleSignIn = ()=>{
         return signInWithPopup(auth,provider)
     }
-    const handleLogin =(email,password)=>{
-        return signInWithEmailAndPassword(auth,email,password)
+    const handleLogin =(email,password,name,photoURL)=>{
+        return signInWithEmailAndPassword(auth,email,password,name,photoURL)
         
     }
     const handleSignUp = (email,password) =>{
@@ -38,6 +42,8 @@ const MainLayout = () => {
         user,
         handleLogOut,
         googleSignIn,
+        balance,
+        setBalance,
         
     }
     useEffect(()=>{

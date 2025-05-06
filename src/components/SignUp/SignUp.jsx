@@ -1,11 +1,14 @@
-import React, { useContext } from 'react';
-import { NavLink } from 'react-router';
+import React, { useContext, useEffect } from 'react';
+import { NavLink, useNavigate } from 'react-router';
 import { valueContext } from '../mainLayout/MainLayout';
 // import { toast } from 'react-toastify';
 
 const SignUp = () => {
+    useEffect(() => {
+            window.scrollTo(0, 0);
+          }, []);
     const {handleSignUp,handleLogOut} = useContext(valueContext)
-
+    const navigate = useNavigate()
     const handleSubmit = (e) => {
         e.preventDefault()
         const fullname = e.target.fullname.value;
@@ -31,12 +34,13 @@ const SignUp = () => {
             return
         }
 
-        handleSignUp(email,password)
+        handleSignUp(email,password,name,photoURL)
 
         .then(result=>{
             const user = result.user
             console.log(user)
             handleLogOut()
+            navigate('/')
             alert("You register successfully")
         })
         .catch(error=>{

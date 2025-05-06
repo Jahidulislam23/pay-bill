@@ -1,9 +1,12 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { useLoaderData } from 'react-router';
 import BillsCard from './BillsCard';
 import { valueContext } from '../mainLayout/MainLayout';
 
 const Bills = () => {
+    useEffect(() => {
+            window.scrollTo(0, 0);
+          }, []);
     
     const data = useLoaderData();
     
