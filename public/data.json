@@ -1,0 +1,75 @@
+    [
+        {
+        "id": 1,
+        "bill_type": "electricity",
+        "icon": "https://i.ibb.co.com/0prhHwpx/close-up-photography-light-bulb.jpg",
+        "organization": "DESCO",
+        "amount": 1890,
+        "due_date": "2025-03-22"
+        },
+        {
+        "id": 2,
+        "bill_type": "gas",
+        "icon": "https://i.ibb.co.com/jkfYX3z7/kwon-junho-Cd-W4-DAF5i7-Q-unsplash.jpg",
+        "organization": "TITAS",
+        "amount": 820,
+        "due_date": "2025-03-25"
+        },
+        {
+        "id": 3,
+        "bill_type": "water",
+        "icon": "https://i.ibb.co.com/sZfr5gp/fresh-water-texture-background-transparent-liquid.jpg",
+        "organization": "WASA",
+        "amount": 580,
+        "due_date": "2025-03-26"
+        },
+        {
+        "id": 4,
+        "bill_type": "internet",
+        "icon": "https://i.ibb.co.com/MkMnBcbP/laptop-wooden-table.jpg",
+        "organization": "Link3",
+        "amount": 1200,
+        "due_date": "2025-03-20"
+        },
+        {
+        "id": 5,
+        "bill_type": "cable-tv",
+        "icon": "https://i.ibb.co.com/3mkjNrHs/istockphoto-1603700869-1024x1024.jpg",
+        "organization": "Skynet",
+        "amount": 400,
+        "due_date": "2025-03-24"
+        },
+        {
+        "id": 6,
+        "bill_type": "education",
+        "icon": "https://i.ibb.co.com/wvY51m6/woman-desk-with-laptop-credit-card.jpg",
+        "organization": "Dhaka College - Semester Fee",
+        "amount": 5000,
+        "due_date": "2025-04-01"
+        },
+        {
+        "id": 7,
+        "bill_type": "education",
+        "icon": "https://i.ibb.co.com/msFgmpg/front-view-young-female-student-red-shirt-wearing-backpack-holding-files-copybook-blue-background.jpg",
+        "organization": "Scholars School - Tuition",
+        "amount": 3200,
+        "due_date": "2025-04-05"
+        },
+        {
+        "id": 8,
+        "bill_type": "education",
+        "icon": "https://i.ibb.co.com/84mM5tVV/front-view-male-student-red-checkered-shirt-with-backpack-holding-copybook-files-with-phone-blue-wal.jpg",
+        "organization": "NSU - Lab Fee",
+        "amount": 1500,
+        "due_date": "2025-04-03"
+        },
+        {
+        "id": 9,
+        "bill_type": "electricity",
+        "icon": "https://i.ibb.co.com/QFsb9sTR/matthew-henry-y-ETqk-Lnhs-UI-unsplash.jpg",
+        "organization": "REB",
+        "amount": 1975,
+        "due_date": "2025-03-27"
+        }
+    ]
+    
