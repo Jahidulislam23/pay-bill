@@ -53,6 +53,7 @@ const SignIn = () => {
             return
         }
         if(!/[a-z]/.test(password)){
+          
             const Toast = Swal.mixin({
                 toast: true,
                 position: "top-end",

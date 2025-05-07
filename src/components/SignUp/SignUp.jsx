@@ -94,37 +94,27 @@ const SignUp = () => {
           return
       }
 
-        handleSignUp(email,password)
-
-        .then(result=>{
-            const user = result.user
-            console.log(user)
+      handleSignUp(email, password)
+      .then((result) => {
+        const user = result.user;
+  
+       
+        updateProfile(user, { displayName, photoURL })
+          .then(() => {
+           
             handleLogOut()
-            navigate('/')
-             const Toast = Swal.mixin({
-                            toast: true,
-                            position: "top-end",
-                            showConfirmButton: false,
-                            timer: 3000,
-                            timerProgressBar: true,
-                            didOpen: (toast) => {
-                              toast.onmouseenter = Swal.stopTimer;
-                              toast.onmouseleave = Swal.resumeTimer;
-                            }
-                          });
-                          Toast.fire({
-                            icon: "success",
-                            title: "You register successfully"
-                          });
-            updateProfile(auth.currentUser,{displayName,photoURL})
-            .then(()=>{
-                setUser({...user,displayName,photoURL})
-            })
-        })
-        .catch(error=>{
-            console.log(error)
-        })
-        
+              
+              navigate("/")
+          })
+          .catch((updateErr) => {
+            console.error("Profile update failed:", updateErr);
+          
+          });
+      })
+      .catch((error) => {
+        console.error("Signup failed:", error);
+       
+      });
     }
     return (
         <div className="flex flex-col  max-w-md p-6 rounded-md mx-auto mt-[100px] sm:p-10 bg-gray-100 text-black">
