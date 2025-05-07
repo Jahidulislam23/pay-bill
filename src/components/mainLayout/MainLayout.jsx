@@ -85,7 +85,7 @@ const MainLayout = () => {
             </div>
             <Outlet></Outlet>
             </valueContext.Provider>
-            <div className='py-10'>
+            <div className='py-10 px-10'>
                 <Footer></Footer>
             </div>
         </div>

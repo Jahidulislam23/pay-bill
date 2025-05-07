@@ -29,6 +29,7 @@ const Header = () => {
         <NavLink className={({isActive})=>isActive? ' text-blue-500' : ''} to='/profile' rel="noopener noreferrer" href="#" >Profile</NavLink>
       </ul>
     </div>
+    <img className="w-12 h-12 rounded-full " src="https://i.ibb.co.com/Y4gM7HqK/8599177.jpg" alt="" />
     <a className="btn btn-ghost text-xl">Pay Bills</a>
     
   </div>
@@ -48,14 +49,14 @@ const Header = () => {
                     </div>
                     <ul
                       tabIndex={0}
-                      className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-7 w-40 p-2 shadow">
+                      className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1  w-40 p-2 shadow">
                         <h2>{user.displayName}</h2>
                       <h1>{user.email}</h1>
 
                       <h1 className='text-2xl font-bold'>{balance}</h1>
 
                       <NavLink className={({isActive})=>isActive? ' text-blue-500' : ''} to='/profile' rel="noopener noreferrer" href="#" >Profile</NavLink>
-                      <button onClick={handleLogOut} className={({isActive})=>isActive? ' text-white bg-blue-500' : ''} >Logout</button>
+                      <button onClick={handleLogOut} className="bg-blue-400 text-white px-3 py-2 " >Logout</button>
                     </ul>
                   </div> </> :<>
                     <button onClick={()=>navigate("/signup")}  className="bg-green-400 text-black w-20 py-2 rounded">Register</button>
