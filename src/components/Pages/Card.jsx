@@ -14,6 +14,7 @@ import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 
 export default function App() {
   return (
+    
     <>
       <Swiper
         spaceBetween={30}
@@ -29,6 +30,7 @@ export default function App() {
         modules={[Autoplay, Pagination, Navigation]}
         className="mySwiper"
       >
+      
         <SwiperSlide>
             <img className='w-full h-96' src="https://i.ibb.co.com/0prhHwpx/close-up-photography-light-bulb.jpg" alt="" />
             <h2 className='text-3xl font-bold pt-2 pb-2'>DESCO</h2>

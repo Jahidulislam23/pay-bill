@@ -3,6 +3,7 @@ import React, { useContext, useEffect } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
 // import { auth } from '../../Firebase/Firebase.config';
 import { valueContext } from '../mainLayout/MainLayout';
+import Swal from 'sweetalert2';
 // import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 // import { auth } from '../../Firebase/Firebase.config';
 
@@ -34,15 +35,57 @@ const SignIn = () => {
         const email = e.target.email.value;
         const password = e.target.password.value;
         if(password.length < 6){
-            alert("passWord must be euqal or greater then 6")
+            const Toast = Swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                  toast.onmouseenter = Swal.stopTimer;
+                  toast.onmouseleave = Swal.resumeTimer;
+                }
+              });
+              Toast.fire({
+                icon: "error",
+                title: "passWord must be euqal or greater then 6"
+              });
             return
         }
         if(!/[a-z]/.test(password)){
-            alert("password must be contain lest one lower case letter")
+            const Toast = Swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                  toast.onmouseenter = Swal.stopTimer;
+                  toast.onmouseleave = Swal.resumeTimer;
+                }
+              });
+              Toast.fire({
+                icon: "error",
+                title: "password must be contain lest one lower case letter"
+              });
             return
         }
         if(!/[A-Z]/.test(password)){
-            alert("password must be contain lest one upper case letter")
+            const Toast = Swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                  toast.onmouseenter = Swal.stopTimer;
+                  toast.onmouseleave = Swal.resumeTimer;
+                }
+              });
+              Toast.fire({
+                icon: "error",
+                title: "password must be contain lest one upper case letter"
+              });
             return
         }
         handleLogin(email,password)

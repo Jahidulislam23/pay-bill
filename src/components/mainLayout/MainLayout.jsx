@@ -17,8 +17,8 @@ const MainLayout = () => {
     const googleSignIn = ()=>{
         return signInWithPopup(auth,provider)
     }
-    const handleLogin =(email,password,name,photoURL)=>{
-        return signInWithEmailAndPassword(auth,email,password,name,photoURL)
+    const handleLogin =(email,password)=>{
+        return signInWithEmailAndPassword(auth,email,password)
         
     }
     const handleSignUp = (email,password) =>{

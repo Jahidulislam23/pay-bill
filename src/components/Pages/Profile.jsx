@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
+import { valueContext } from '../mainLayout/MainLayout';
 
 const Profile = () => {
+  const {user} = use(valueContext);
 
   const [username, setUsername] = useState("");
   const [imageUrl, setImageUrl] = useState("");
@@ -19,8 +21,8 @@ const Profile = () => {
   
   
   const handleClearProfile = () => {
-    localStorage.removeItem("username");
-    localStorage.removeItem("imageUrl");
+    localStorage.removeItem("displayName");
+    localStorage.removeItem("photoURL");
     localStorage.removeItem("email");
 
     setUsername("No Name");
@@ -33,12 +35,12 @@ const Profile = () => {
   return (
     <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center">
     <img
-      src={imageUrl}
+      src={user.photoURL}
       alt="Profile"
       className="w-40 h-40 rounded-full border-4 border-white mb-4"
     />
-    <h2 className="text-xl font-bold mb-2">{username}</h2>
-    <p className="mb-4">{email}</p>
+    <h2 className="text-xl font-bold mb-2">{user.displayName}</h2>
+    <p className="mb-4">{user.email}</p>
     <div>
     <div className='pb-4 pt-4'>
     <button

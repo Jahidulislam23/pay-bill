@@ -14,7 +14,7 @@ const Bills = () => {
     console.log(user)
 
     return (
-        <div className='grid md:grid-cols-2 lg:grid-cols-3 px-14 gap-5 pt-10'>
+        <div className='grid grid-cols-1 px-14 gap-5 pt-10'>
             {
                 data.map(card=> <BillsCard key={card.id} card={card}></BillsCard>)
             }

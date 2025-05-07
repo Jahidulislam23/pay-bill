@@ -1,47 +1,125 @@
 import React, { useContext, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 import { valueContext } from '../mainLayout/MainLayout';
-// import { toast } from 'react-toastify';
+import { updateProfile } from 'firebase/auth';
+import { auth } from '../../Firebase/Firebase.config';
+import Swal from 'sweetalert2';
 
 const SignUp = () => {
+    
     useEffect(() => {
             window.scrollTo(0, 0);
           }, []);
-    const {handleSignUp,handleLogOut} = useContext(valueContext)
+    const {handleSignUp,handleLogOut,setUser} = useContext(valueContext)
     const navigate = useNavigate()
     const handleSubmit = (e) => {
         e.preventDefault()
-        const fullname = e.target.fullname.value;
+        const displayName = e.target.fullname.value;
         const email =e.target.email.value;
         const password = e.target.password.value;
         const photoURL =e.target.photoURL.value;
         const confirmPassword = e.target.confirmPassword.value;
-        console.log(fullname,email,password,photoURL,confirmPassword)
+        // console.log(fullname,email,password,photoURL,confirmPassword)
         if(password.length < 6){
-            alert("passWord must be euqal or greater then 6")
+             const Toast = Swal.mixin({
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 3000,
+                            timerProgressBar: true,
+                            didOpen: (toast) => {
+                              toast.onmouseenter = Swal.stopTimer;
+                              toast.onmouseleave = Swal.resumeTimer;
+                            }
+                          });
+                          Toast.fire({
+                            icon: "error",
+                            title: "passWord must be euqal or greater then 6"
+                          });
             return
         }
-        if(password !==confirmPassword){
-            alert("password and confirm Password must be same")
-            return
-        }
+        
         if(!/[a-z]/.test(password)){
-            alert("password must be contain lest one lower case letter")
+             const Toast = Swal.mixin({
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 3000,
+                            timerProgressBar: true,
+                            didOpen: (toast) => {
+                              toast.onmouseenter = Swal.stopTimer;
+                              toast.onmouseleave = Swal.resumeTimer;
+                            }
+                          });
+                          Toast.fire({
+                            icon: "error",
+                            title: "password must be contain lest one lower case letter"
+                          });
             return
         }
         if(!/[A-Z]/.test(password)){
-            alert("password must be contain lest one upper case letter")
+             const Toast = Swal.mixin({
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 3000,
+                            timerProgressBar: true,
+                            didOpen: (toast) => {
+                              toast.onmouseenter = Swal.stopTimer;
+                              toast.onmouseleave = Swal.resumeTimer;
+                            }
+                          });
+                          Toast.fire({
+                            icon: "error",
+                            title: "password must be contain lest one upper case letter"
+                          });
             return
         }
+        if(password !==confirmPassword){
+            const Toast = Swal.mixin({
+                           toast: true,
+                           position: "top-end",
+                           showConfirmButton: false,
+                           timer: 3000,
+                           timerProgressBar: true,
+                           didOpen: (toast) => {
+                             toast.onmouseenter = Swal.stopTimer;
+                             toast.onmouseleave = Swal.resumeTimer;
+                           }
+                         });
+                         Toast.fire({
+                           icon: "error",
+                           title: "password and confirm Password must be same"
+                         });
+           return
+       }
 
-        handleSignUp(email,password,name,photoURL)
+        handleSignUp(email,password)
 
         .then(result=>{
             const user = result.user
             console.log(user)
             handleLogOut()
             navigate('/')
-            alert("You register successfully")
+             const Toast = Swal.mixin({
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 3000,
+                            timerProgressBar: true,
+                            didOpen: (toast) => {
+                              toast.onmouseenter = Swal.stopTimer;
+                              toast.onmouseleave = Swal.resumeTimer;
+                            }
+                          });
+                          Toast.fire({
+                            icon: "success",
+                            title: "You register successfully"
+                          });
+            updateProfile(auth.currentUser,{displayName,photoURL})
+            .then(()=>{
+                setUser({...user,displayName,photoURL})
+            })
         })
         .catch(error=>{
             console.log(error)

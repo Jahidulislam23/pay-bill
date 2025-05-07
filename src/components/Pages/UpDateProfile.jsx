@@ -1,9 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-
+import { valueContext } from '../mainLayout/MainLayout';
+import { updateProfile } from 'firebase/auth';
+import { auth } from '../../Firebase/Firebase.config';
+// 
 const UpDateProfile = () => {
-    const [username, setUsername] = useState("");
-    const [imageUrl, setImageUrl] = useState("");
+  const {setUser,user} = useContext(valueContext)
+  // const {user} = use(valueContext);
+    const [displayName, setUsername] = useState("");
+    const [photoURL, setImageUrl] = useState("");
     const [email, setEmail] = useState("");
     const navigate = useNavigate();
   
@@ -14,9 +19,14 @@ const UpDateProfile = () => {
     }, []);
   
     const handleUpdate = () => {
-      localStorage.setItem("username", username);
-      localStorage.setItem("imageUrl", imageUrl);
+      localStorage.setItem("username", displayName);
+      localStorage.setItem("imageUrl", photoURL);
       localStorage.setItem("email", email);
+
+      updateProfile(auth.currentUser,{displayName,photoURL,email})
+                  .then(()=>{
+                      setUser({...user,displayName,photoURL,email})
+                  })
 
       navigate("/profile");
     };
@@ -27,7 +37,7 @@ const UpDateProfile = () => {
       <input
         type="text"
         name='name'
-        value={username}
+        value={displayName}
         onChange={(e) => setUsername(e.target.value)}
         placeholder="Enter Name"
         className="mb-4 p-2 rounded bg-gray-700 w-64"
@@ -44,7 +54,7 @@ const UpDateProfile = () => {
       <input
         type="photoURL"
         name='photoURL'
-        value={imageUrl}
+        value={photoURL}
         onChange={(e) => setImageUrl(e.target.value)}
         placeholder="Enter Photo URL"
         className="mb-4 p-2 rounded bg-gray-700 w-64"

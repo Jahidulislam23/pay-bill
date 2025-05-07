@@ -25,6 +25,13 @@ const Home = () => {
             <div className='py-10'>
             <HomeAndAbout></HomeAndAbout>
             </div>
+            <div className='text-center'>
+                <h1 className='text-red-400 text-2xl'>Featured Services</h1>
+                <h2 className='text-blue-400 font-bold text-5xl mt-3'>Empowering You with Loan Knowledge and <br />
+                Comparison Tools</h2>
+                <p className='text-gray-400 mt-5 pb-4'>We are dedicated to providing you with valuable services that simplify your loan search and empower you to make <br />
+                informed borrowing decisions. Our comprehensive range of services</p>
+            </div>
         <div className='px-36'>
             <Card></Card>
         </div>
