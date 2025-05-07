@@ -10,7 +10,7 @@
         {
         "id": 2,
         "bill_type": "gas",
-        "icon": "https://i.ibb.co.com/jkfYX3z7/kwon-junho-Cd-W4-DAF5i7-Q-unsplash.jpg",
+        "icon": "https://i.ibb.co.com/7Nkt3GRq/istockphoto-1474654783-1024x1024.jpg",
         "organization": "TITAS",
         "amount": 820,
         "due_date": "2025-03-25"
@@ -43,7 +43,7 @@
         "id": 6,
         "bill_type": "education",
         "icon": "https://i.ibb.co.com/wvY51m6/woman-desk-with-laptop-credit-card.jpg",
-        "organization": "Dhaka College - Semester Fee",
+        "organization": " Semester Fee",
         "amount": 5000,
         "due_date": "2025-04-01"
         },
@@ -51,7 +51,7 @@
         "id": 7,
         "bill_type": "education",
         "icon": "https://i.ibb.co.com/msFgmpg/front-view-young-female-student-red-shirt-wearing-backpack-holding-files-copybook-blue-background.jpg",
-        "organization": "Scholars School - Tuition",
+        "organization": "Tuition fee",
         "amount": 3200,
         "due_date": "2025-04-05"
         },

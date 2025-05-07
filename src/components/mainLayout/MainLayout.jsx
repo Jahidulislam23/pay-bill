@@ -9,6 +9,7 @@ export const valueContext = createContext();
 const MainLayout = () => {
     const provider = new GoogleAuthProvider
     const [user,setUser]= useState(null)
+    const [loading, setLoading] = useState()
 
     const [balance, setBalance] = useState(10000);
 
@@ -44,6 +45,8 @@ const MainLayout = () => {
         googleSignIn,
         balance,
         setBalance,
+        loading, 
+        setLoading
         
     }
     useEffect(()=>{

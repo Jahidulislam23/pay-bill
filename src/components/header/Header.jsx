@@ -1,23 +1,12 @@
 import React, { use, useContext, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 import { valueContext } from '../mainLayout/MainLayout';
-// import ImgIcon from '../../assets/woman-desk-with-laptop-credit-card.jpg'
 
 const Header = () => {
     const {handleLogOut} = useContext(valueContext)
     const { balance } = useContext(valueContext);
-    // const [_currentBill,setCurrentBill] = useState(10000)
     useEffect(() => {
-        // if(open ||!open){
-        //     const _currentBills = localStorage.getItem("balance");
-        //     if(_currentBills){
-        //         setCurrentBill(Number(_currentBills));
-        //     }
-        //     else{
-        //         setCurrentBill(10000);
-        //         localStorage.setItem("balance",10000)
-        //     }
-        // }
+        
         window.scrollTo(0, 0);
       }, []);
     const navigate = useNavigate();
@@ -49,7 +38,6 @@ const Header = () => {
         <NavLink className={({isActive})=>isActive? ' text-blue-500' : ''} to='/profile' rel="noopener noreferrer" href="#" >Profile</NavLink>
     </ul>
   </div>
-  {/* <h2><img src={ImgIcon} alt="" className="w-12 h-12 rounded-full " /></h2> */}
   <div className="navbar-end gap-3">
     {
                     isUserExist ? <>   <div className="dropdown">

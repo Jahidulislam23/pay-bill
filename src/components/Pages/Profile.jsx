@@ -1,7 +1,8 @@
 import React, { use, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
-import { toast } from 'react-toastify';
+import { Await, useNavigate } from 'react-router';
 import { valueContext } from '../mainLayout/MainLayout';
+import Swal from 'sweetalert2';
+import { toast } from 'react-toastify';
 
 const Profile = () => {
   const {user} = use(valueContext);
@@ -28,8 +29,21 @@ const Profile = () => {
     setUsername("No Name");
     setImageUrl("https://i.ibb.co/default.jpg");
     setEmail("user@example.com");
-
-    toast.success("Profile cleared successfully!");
+    const Toast = Swal.mixin({
+                              toast: true,
+                              position: "top-end",
+                              showConfirmButton: false,
+                              timer: 3000,
+                              timerProgressBar: true,
+                              didOpen: (toast) => {
+                                toast.onmouseenter = Swal.stopTimer;
+                                toast.onmouseleave = Swal.resumeTimer;
+                              }
+                            });
+                            Toast.fire({
+                              icon: "success",
+                              title: "Profile cleared successfully!"
+                            });
   };
 
   return (

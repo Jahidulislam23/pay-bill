@@ -1,22 +1,53 @@
-import React, {  use, useEffect} from 'react';
+import React, {  use, useEffect, useState} from 'react';
 import { useLoaderData, useParams } from 'react-router';
 import { valueContext } from '../mainLayout/MainLayout';
-import { toast } from 'react-toastify';
-// import { toast } from 'react-toastify';
+import Swal from 'sweetalert2';
 
 
 const CardDetails = () => {
+    const [disabled,setDisabled] =useState(false)
     const {balance, setBalance} = use(valueContext)
     const {id} = useParams();
     const data = useLoaderData()
     const singleData = data.find(data=>data.id==id)
     const {bill_type,icon,organization,amount,due_date} = singleData
     console.log(singleData)
+
+    const [readList, setReadList] = useState([]);
+    const [sort, setSort] = useState('');
+
+    const handleSort = (type) => {
+        setSort(type)
+        if(type==="sonali bank"){
+            const sortedByPage = [...readList].sort((a,b)=>a.totalPages-b.totalPages)
+            setReadList(sortedByPage)
+            console.log(sortedByPage)
+        }
+        if(type==="rupali bank"){
+            const sortByRatings = [...readList].sort((a,b)=>a.rating-b.rating);
+            setReadList(sortByRatings)
+        }
+    }
+
     const handlePayment = () => {
 
-        
-            setBalance(balance-amount) 
-            toast.success("success you payment")
+        setDisabled(true)
+            setBalance(balance-amount)
+            const Toast = Swal.mixin({
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 3000,
+                            timerProgressBar: true,
+                            didOpen: (toast) => {
+                              toast.onmouseenter = Swal.stopTimer;
+                              toast.onmouseleave = Swal.resumeTimer;
+                            }
+                          });
+                          Toast.fire({
+                            icon: "success",
+                            title: "success you payment"
+                          }); 
 
     }
     useEffect(() => {
@@ -25,17 +56,24 @@ const CardDetails = () => {
     
     return (
         
-        <div>
-            <div className=" flex  px-20 justify-center w-full  rounded-md shadow-md">
+        <div className='px-20 py-10'>
+            <div className=" flex justify-between   bg-gray-200 rounded ">
             <img src={icon} alt="" className="w-[300px] " />
-            <div className="  justify-between p-6 space-y-8">
-                <div className="space-y-2">
+            <div className="  p-6 space-y-8">
+                <div className="  space-y-2">
                     <h2 className="text-6xl font-semibold tracking-wide">{organization}</h2>
-                    <h2 className="text-gray-800">{bill_type}</h2>
-                    <h2 className="text-gray-800">{amount}</h2>
-                    <h2 className="text-gray-800">{due_date}</h2>
+                    <h2 className="text-black">{bill_type}</h2>
+                    <h2 className="text-black font-bold">{amount}</h2>
+                    <h2 className="text-black">{due_date}</h2>
                 </div>
-                <button onClick={handlePayment}  type="button" className="flex items-center justify-center w-full p-3 font-semibold bg-green-400 text-black py-2 rounded">Pay Bill</button>
+                <details className="dropdown">
+            <summary className="btn m-1 text-white bg-linear-to-t from-sky-500 to-indigo-500">Bank:{sort}</summary>
+                <ul className="menu dropdown-content bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+                    <li><a onClick={()=>handleSort('sonali bank')}>sonali bank</a></li>
+                    <li><a onClick={()=>handleSort('rupali bank')}>rupali bank</a></li>
+                </ul>
+        </details>
+                <button  onClick={handlePayment} disabled={disabled} type="button" className="flex items-center justify-center w-full p-3 font-semibold bg-green-400 text-black py-2 rounded">Pay Bill</button>
             </div>
         </div>
         </div>
