@@ -49,7 +49,7 @@ const Header = () => {
                     </div>
                     <ul
                       tabIndex={0}
-                      className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1  w-40 p-2 shadow">
+                      className="menu menu-sm dropdown-content bg-base-100 rounded-box pl-10  w-40 p-2 shadow">
                         <h2>{user.displayName}</h2>
                       <h1>{user.email}</h1>
 
