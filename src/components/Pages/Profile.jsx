@@ -21,30 +21,30 @@ const Profile = () => {
   }, []);
   
   
-  const handleClearProfile = () => {
-    localStorage.removeItem("displayName");
-    localStorage.removeItem("photoURL");
-    localStorage.removeItem("email");
+  // const handleClearProfile = () => {
+  //   localStorage.removeItem("displayName");
+  //   localStorage.removeItem("photoURL");
+  //   localStorage.removeItem("email");
 
-    setUsername("No Name");
-    setImageUrl("https://i.ibb.co/default.jpg");
-    setEmail("user@example.com");
-    const Toast = Swal.mixin({
-                              toast: true,
-                              position: "top-end",
-                              showConfirmButton: false,
-                              timer: 3000,
-                              timerProgressBar: true,
-                              didOpen: (toast) => {
-                                toast.onmouseenter = Swal.stopTimer;
-                                toast.onmouseleave = Swal.resumeTimer;
-                              }
-                            });
-                            Toast.fire({
-                              icon: "success",
-                              title: "Profile cleared successfully!"
-                            });
-  };
+  //   setUsername("No Name");
+  //   setImageUrl("https://i.ibb.co/default.jpg");
+  //   setEmail("user@example.com");
+  //   const Toast = Swal.mixin({
+  //                             toast: true,
+  //                             position: "top-end",
+  //                             showConfirmButton: false,
+  //                             timer: 3000,
+  //                             timerProgressBar: true,
+  //                             didOpen: (toast) => {
+  //                               toast.onmouseenter = Swal.stopTimer;
+  //                               toast.onmouseleave = Swal.resumeTimer;
+  //                             }
+  //                           });
+  //                           Toast.fire({
+  //                             icon: "success",
+  //                             title: "Profile cleared successfully!"
+  //                           });
+  // };
 
   return (
     <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center">
@@ -64,12 +64,12 @@ const Profile = () => {
       Update
     </button>
       </div> 
-    <button
+    {/* <button
           onClick={handleClearProfile}
           className="bg-red-500 px-4 py-2 rounded hover:bg-red-600 text-white"
         >
           Cancel
-        </button>
+        </button> */}
     </div>
   </div>
     

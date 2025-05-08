@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { valueContext } from '../mainLayout/MainLayout';
 import { updateProfile } from 'firebase/auth';
 import { auth } from '../../Firebase/Firebase.config';
+import Swal from 'sweetalert2';
 // 
 const UpDateProfile = () => {
   const {setUser,user} = useContext(valueContext)
@@ -27,6 +28,21 @@ const UpDateProfile = () => {
                   .then(()=>{
                       setUser({...user,displayName,photoURL,email})
                   })
+                  const Toast = Swal.mixin({
+                                            toast: true,
+                                            position: "top-end",
+                                            showConfirmButton: false,
+                                            timer: 3000,
+                                            timerProgressBar: true,
+                                            didOpen: (toast) => {
+                                              toast.onmouseenter = Swal.stopTimer;
+                                              toast.onmouseleave = Swal.resumeTimer;
+                                          }
+                                          });
+                                          Toast.fire({
+                                            icon: "success",
+                                            title: "update profile successfully"
+                                          })
 
       navigate("/profile");
     };
