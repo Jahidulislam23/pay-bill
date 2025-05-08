@@ -42,14 +42,14 @@ const Header = () => {
   </div>
   <div className="navbar-end gap-3">
     {
-                    isUserExist ? <>   <div className="dropdown">
-                    <div tabIndex={0} className="">
+                    isUserExist ? <>   <div className="dropdown ">
+                    <div tabIndex={0} className="pl-26">
                       {/* <svg img src={ImgIcon} className="w-12 h-12 rounded-full " fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg> */}
                     <img src= {user.photoURL} alt="" referrerPolicy="no-referrer" className="w-12 h-12 rounded-full " />
                     </div>
                     <ul
                       tabIndex={0}
-                      className="menu menu-sm dropdown-content bg-base-100 rounded-box pl-10  w-40 p-2 shadow">
+                      className="menu menu-sm dropdown-content bg-base-100 rounded-box   w-40 p-2 shadow">
                         <h2>{user.displayName}</h2>
                       <h1>{user.email}</h1>
 

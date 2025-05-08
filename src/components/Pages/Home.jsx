@@ -23,6 +23,7 @@ const Home = () => {
             </div>
         </div>
             <div className='py-10'>
+                {import.meta.env.VITE_name}
             <HomeAndAbout></HomeAndAbout>
             </div>
             <div className='text-center'>
